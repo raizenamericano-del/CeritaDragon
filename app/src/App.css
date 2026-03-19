@@ -1,0 +1,294 @@
+/* DRACONIS: Custom Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;600&display=swap');
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0a;
+  color: #f1faee;
+  overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cinzel', serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e63946;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Selection */
+::selection {
+  background: #e63946;
+  color: #f1faee;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(230, 57, 70, 0.8);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Fire Glow Effect */
+.fire-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Float Animation */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Flicker Animation */
+.flicker {
+  animation: flicker 0.5s ease-in-out infinite;
+}
+
+/* Glass Morphism */
+.glass {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Dragon Scale Pattern */
+.dragon-scale {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(230, 57, 70, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+}
+
+/* Button Styles */
+.btn-dragon {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e63946 0%, #9d0208 100%);
+  border: none;
+  color: #f1faee;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-dragon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-dragon:hover::before {
+  left: 100%;
+}
+
+.btn-dragon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(230, 57, 70, 0.4);
+}
+
+/* Card Styles */
+.card-dragon {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 1px solid rgba(230, 57, 70, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card-dragon:hover {
+  border-color: rgba(230, 57, 70, 0.5);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(230, 57, 70, 0.2);
+}
+
+/* Text Gradient */
+.text-gradient-fire {
+  background: linear-gradient(135deg, #e63946 0%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Border Gradient */
+.border-gradient {
+  border: 2px solid transparent;
+  background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+              linear-gradient(135deg, #e63946, #d4af37) border-box;
+}
+
+/* Ember Effect */
+.ember {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #e63946;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #e63946, 0 0 20px #e63946;
+  pointer-events: none;
+}
+
+/* Loading Animation */
+.loading-dragon {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(230, 57, 70, 0.3);
+  border-top-color: #e63946;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem !important;
+  }
+  
+  h2 {
+    font-size: 2rem !important;
+  }
+}
+
+/* Focus Styles */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #e63946;
+  outline-offset: 2px;
+}
+
+/* Disable Text Selection on Game Elements */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Line Clamp */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Image Hover Zoom */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.5s ease;
+}
+
+.img-zoom:hover img {
+  transform: scale(1.1);
+}
+
+/* Noise Texture Overlay */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Magma Gradient */
+.magma-gradient {
+  background: linear-gradient(180deg, 
+    #0a0a0a 0%,
+    #1a0a0a 25%,
+    #2a0a0a 50%,
+    #3a0a0a 75%,
+    #4a0a0a 100%
+  );
+}
+
+/* Dragon Eye Glow */
+.dragon-eye-glow {
+  box-shadow: 
+    0 0 60px rgba(230, 57, 70, 0.5),
+    0 0 100px rgba(230, 57, 70, 0.3),
+    inset 0 0 60px rgba(230, 57, 70, 0.2);
+}
+
+/* Transition Utilities */
+.transition-all-300 {
+  transition: all 0.3s ease;
+}
+
+.transition-transform-500 {
+  transition: transform 0.5s ease;
+}
+
+/* Z-Index Scale */
+.z-background { z-index: 0; }
+.z-content { z-index: 10; }
+.z-overlay { z-index: 20; }
+.z-modal { z-index: 30; }
+.z-nav { z-index: 40; }
+.z-tooltip { z-index: 50; }
